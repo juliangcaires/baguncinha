@@ -1,0 +1,13 @@
+# Workspace = o equivalente a uma Solution do .NET: vários projetos (crates) com um só build.
+[workspace]
+resolver = "2"
+members = ["crates/motor", "crates/cli", "src-tauri"]
+
+[workspace.package]
+version = "0.2.1"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

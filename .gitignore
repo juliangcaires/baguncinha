@@ -1,0 +1,9 @@
+/target/
+node_modules/
+/dist/
+*.log
+.env*
+.vscode/
+.idea/
+Thumbs.db
+/src-tauri/gen/

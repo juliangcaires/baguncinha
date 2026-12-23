@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  --cor-fundo: #0A0A0C;
+  --cor-lateral: #000000;
+  --cor-superficie: #151518;
+  --cor-superficie-alta: #232328;
+  --cor-linha: #2E2E35;
+  --cor-texto: #F4F3F7;
+  --cor-texto-apoio: #B8B6C2;
+  --cor-texto-rotulo: #9492A0;
+  --cor-roxo: #9B6BFF;
+  --cor-roxo-fundo: #261A42;
+  --cor-lilas: #CBAAFF;
+  --cor-roxo-profundo: #7F55F7;
+  --cor-orquidea: #DB8CFF;
+  --cor-quente: #FF9466;
+  --cor-quente-fundo: #3A2329;
+  --cor-sobre-roxo: #000000;
+  --esp-4: 4px;
+  --esp-8: 8px;
+  --esp-12: 12px;
+  --esp-16: 16px;
+  --esp-20: 20px;
+  --esp-28: 28px;
+  --raio-icone: 8px;
+  --raio-controle: 10px;
+  --raio-cartao: 16px;
+  --raio-modal: 20px;
+  --tipo-destaque: 600 36px/42px var(--fonte);
+  --tipo-titulo: 600 28px/36px var(--fonte);
+  --tipo-secao: 600 16px/22px var(--fonte);
+  --tipo-item: 500 14px/20px var(--fonte);
+  --tipo-metadado: 400 13px/20px var(--fonte);
+  --tipo-rotulo: 400 12px/16px var(--fonte);
+  --fonte: 'Geist', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --fonte-mono: 'Geist Mono', Consolas, monospace;
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --cor-fundo: #FCFCFD;
+  --cor-lateral: #F3F2F6;
+  --cor-superficie: #F4F3F7;
+  --cor-superficie-alta: #E5E3EB;
+  --cor-linha: #DDDAE5;
+  --cor-texto: #17151C;
+  --cor-texto-apoio: #4E4A59;
+  --cor-texto-rotulo: #676273;
+  --cor-roxo: #6B35E0;
+  --cor-roxo-fundo: #E9DFFF;
+  --cor-lilas: #8A3FD1;
+  --cor-roxo-profundo: #5B3FC9;
+  --cor-orquidea: #8E2FA8;
+  --cor-quente: #B8431A;
+  --cor-quente-fundo: #FFE6DB;
+  --cor-sobre-roxo: #FFFFFF;
+}

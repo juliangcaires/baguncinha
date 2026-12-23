@@ -1,0 +1,10 @@
+[package]
+name = "bancada-cli"
+description = "Relatório do motor no terminal, para testar sem interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+motor = { path = "../motor" }
+serde_json.workspace = true
