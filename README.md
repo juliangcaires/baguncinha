@@ -1,22 +1,77 @@
+<div align="center">
+
+<img src="design/icone.svg" width="88" alt="">
+
 # Bancada
 
-App desktop para Windows que mostra onde o espaço do disco está e ajuda a limpar com segurança. Feito com Tauri 2, React e Rust. "Bancada" é um nome provisório.
+**Descubra o que está enchendo o seu disco e limpe sem medo de errar.**
 
-## Instalar
+Aplicativo gratuito para Windows, em português.
 
-1. Gere o instalador (veja abaixo) ou baixe `Bancada_0.2.1_x64-setup.exe`.
-2. Abra o arquivo. A instalação é só para o seu usuário e não pede administrador.
-3. O app ainda não tem assinatura digital, então o SmartScreen pode mostrar "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. Faça isso só com um instalador que você gerou ou que veio de quem você confia.
+### [⬇️ Baixar o Bancada](https://github.com/juliangcaires/bancada/releases/latest)
 
-O app usa o WebView2, que já vem no Windows 11. Se faltar, o instalador baixa.
+Windows 10 ou 11, 64 bits. Testado no Windows 11.
 
-## Usar
+<img src="docs/imagens/relatorio.png" width="860" alt="Relatório do disco C: com os jogos parados e o espaço que cada tipo de arquivo ocupa">
 
-- **Explorador:** pastas e arquivos do maior para o menor. Dá para navegar durante o scan.
-- **Relatório:** abre no fim do scan de um disco ou de uma pasta. Diz para onde vai o espaço e o que vale a pena olhar: jogos sem uso, instaladores e downloads parados, coisas recriáveis e programas grandes. Tudo é calculado no seu computador, e quem desinstala é a Steam ou o Windows.
-- **Resumo:** mapa das maiores pastas, tipos de arquivo e o que dá para recriar (node_modules, caches, saída de compilação).
-- **Duplicados:** compara o conteúdo de arquivos de 1 MB ou mais e sugere manter a cópia mais antiga.
-- **Limpeza:** revisão do que foi marcado, antes de ir para a Lixeira.
+<sub>As imagens usam dados de exemplo.</sub>
+
+</div>
+
+## O que ele faz
+
+- **Relatório:** diz para onde foi o espaço e o que vale a pena olhar, como jogos que você não abre há meses, instaladores esquecidos em Downloads e arquivos que os programas recriam.
+- **Explorador:** mostra pastas e arquivos do maior para o menor.
+- **Duplicados:** acha arquivos repetidos comparando o conteúdo, e não só o nome.
+- **Limpeza:** manda para a Lixeira só o que você marcou e revisou, com botão de desfazer.
+
+## Como instalar
+
+1. Abra a [página de download](https://github.com/juliangcaires/bancada/releases/latest) e, em **Assets**, clique no arquivo que termina em `-setup.exe`.
+2. Abra o arquivo baixado.
+3. O Windows deve mostrar a tela azul **"O Windows protegeu o computador"**. Clique em **Mais informações** e depois em **Executar assim mesmo**.
+4. Siga o instalador. Ele não pede senha de administrador.
+
+> **Por que aparece esse aviso?** O Windows desconfia de programas sem assinatura digital, que é paga, e o Bancada ainda não tem uma. Baixe sempre por esta página. O código está todo aqui para quem quiser conferir.
+
+Para atualizar, baixe a versão nova e instale por cima. Para remover, use **Configurações > Aplicativos** no Windows.
+
+## Como usar
+
+1. Escolha um disco ou uma pasta. Um disco cheio leva cerca de 1 minuto.
+2. Leia o **Relatório**, que abre sozinho no fim.
+3. Clique em **Revisar** no que quiser limpar, ou marque itens no **Explorador**.
+4. Confira a lista e clique em **Mover para a Lixeira**.
+5. Se mudou de ideia, clique em **Desfazer**.
+
+O espaço só volta de verdade depois que você esvazia a Lixeira.
+
+| No Explorador | Na revisão |
+| --- | --- |
+| <img src="docs/imagens/explorador.png" alt="Lista de pastas da maior para a menor, com os detalhes do item ao lado"> | <img src="docs/imagens/limpeza.png" alt="Revisão com os itens que vão para a Lixeira e o espaço que será liberado"> |
+
+## Perguntas comuns
+
+**Ele pode apagar algo importante?**
+Ele não apaga nada sozinho nem de vez: tudo passa pela sua revisão e vai para a Lixeira. Mesmo assim, confira a lista antes de confirmar. O que o Windows usa para funcionar fica bloqueado.
+
+**Até quando dá para desfazer?**
+Com o app aberto e antes de esvaziar a Lixeira, dá para desfazer a última limpeza. Depois de fechar o app, restaure pela própria Lixeira.
+
+**Meus dados vão para algum lugar?**
+Não. O app não tem conta nem coleta de dados, e a análise é toda feita no seu computador.
+
+**Por que ele recusou um item?**
+Provavelmente o item é maior que o limite da sua Lixeira. O Windows apagaria de vez, então o Bancada não deixa.
+
+**Ele desinstala meus jogos?**
+Não. O botão abre a Steam ou a tela de aplicativos do Windows, e é você quem confirma por lá.
+
+**Achei um problema. E agora?**
+Conte em [Issues](https://github.com/juliangcaires/bancada/issues) o que você fez e o que apareceu. Se mandar um print, veja antes se ele não mostra algo pessoal.
+
+<details>
+<summary><strong>Atalhos e filtros de busca</strong></summary>
 
 | Tecla | Ação |
 | --- | --- |
@@ -32,22 +87,27 @@ O app usa o WebView2, que já vem no Windows 11. Se faltar, o instalador baixa.
 
 A busca aceita nome e filtros juntos: `size>1gb`, `ext:mp4`, `age>6mo`.
 
-## Segurança
+</details>
 
-- Nada é apagado de vez. Tudo vai para a Lixeira; o que não cabe nela é recusado.
-- Desfazer vale para a última limpeza, com o app aberto e antes de esvaziar a Lixeira. Depois disso, restaure pela própria Lixeira.
-- O que o Windows usa para funcionar fica bloqueado. Outros itens protegidos, como programas instalados, só entram na limpeza se você digitar o nome deles.
-- A revisão avisa quando um item tem arquivos salvos no Git.
-- Os caminhos são conferidos no Rust na hora de limpar, e não só na interface.
+<details>
+<summary><strong>Como os números são contados</strong></summary>
 
-## Desenvolver
+- **Tamanho:** é o do arquivo, como o campo "Tamanho" do Explorer, e não o "Tamanho em disco".
+- **Junctions e links simbólicos:** aparecem na lista, mas não são percorridos e valem 0 bytes.
+- **Hardlinks:** cada nome conta o tamanho inteiro, como no Explorer. Pastas com muitos hardlinks, como as do pnpm, podem liberar menos espaço do que mostram.
+- **Pastas sem permissão:** são marcadas, e o total delas pode estar menor que o real.
+- **Data de uma pasta:** é a do arquivo mais recente dentro dela.
 
-Você precisa do Node 20 ou mais novo, do [Rust](https://rustup.rs) e, no Visual Studio, do compilador C++ (MSVC) e do Windows SDK.
+</details>
+
+## Para quem programa
+
+Feito com [Tauri 2](https://tauri.app), React e Rust. Você precisa do Node 20 ou mais novo, do [Rust](https://rustup.rs) e, no Visual Studio, do compilador C++ (MSVC) e do Windows SDK.
 
 ```powershell
 npm install
 npm run tauri dev      # app com recarga automática
-npm run tauri build    # gera o instalador em target\release\bundle\nsis
+npm run tauri build    # instalador em target\release\bundle\nsis
 npm test
 npm run build          # o cargo precisa da pasta dist
 cargo test --workspace
@@ -57,27 +117,18 @@ O motor também roda pelo terminal:
 
 ```powershell
 cargo run --release -p bancada-cli -- scan C:\Repos --top 20
-cargo run --release -p bancada-cli -- scan C:\Repos --json > relatorio.json
 ```
 
-A versão fica em `package.json` e em `Cargo.toml`. Mude nos dois.
+| Pasta | O que tem |
+| --- | --- |
+| `crates/motor` | Scan, busca, relatório, duplicados, proteção e Lixeira. Não conhece a interface |
+| `crates/cli` | Relatório no terminal |
+| `src-tauri` | Comandos que ligam o motor à interface |
+| `src` | Interface em React. As telas ficam em `src/telas` |
+| `design` | Mockups, cores, fontes e regras da interface |
 
-## Estrutura
-
-- `crates/motor`: scan, busca, relatório, duplicados, proteção e Lixeira. Não conhece a interface.
-- `crates/cli`: relatório no terminal.
-- `src-tauri`: comandos que ligam o motor à interface.
-- `src`: interface em React. As telas ficam em `src/telas`.
-- `design`: mockups, cores, fontes e regras da interface.
-
-## Como os números são contados
-
-- **Tamanho:** é o tamanho do arquivo, como o campo "Tamanho" do Explorer, e não o "Tamanho em disco".
-- **Junctions e links simbólicos:** aparecem na lista, mas não são percorridos e valem 0 bytes.
-- **Hardlinks:** cada nome conta o tamanho inteiro, como no Explorer. Pastas que usam muitos hardlinks, como as do pnpm, podem liberar menos espaço do que mostram.
-- **Pastas sem permissão:** são marcadas, e o total delas pode estar menor que o real.
-- **Data de uma pasta:** é a do arquivo mais recente dentro dela.
+**Publicar uma versão:** mude o número em `package.json` e em `Cargo.toml`, faça o commit e envie uma tag igual, como `v0.2.1`. O GitHub gera o instalador e cria a página de download.
 
 ## Licença
 
-MIT. As fontes Geist, em `design/fontes`, têm licença própria.
+[MIT](LICENSE). As fontes Geist, em `design/fontes`, têm licença própria.

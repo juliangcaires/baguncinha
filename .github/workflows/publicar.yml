@@ -1,0 +1,31 @@
+# Ao receber uma tag como v0.2.1, gera o instalador e cria a página de download.
+name: Publicar
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Conferir se a tag bate com a versão
+        run: |
+          $versao = (Get-Content package.json | ConvertFrom-Json).version
+          if ("v$versao" -ne $env:GITHUB_REF_NAME) { throw "A tag é $env:GITHUB_REF_NAME, mas a versão é $versao" }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cargo test --workspace --locked
+      - run: npm run tauri build
+      - name: Criar a página de download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $instalador = Get-Item "target/release/bundle/nsis/*-setup.exe"
+          gh release create $env:GITHUB_REF_NAME $instalador.FullName --title "Bancada $env:GITHUB_REF_NAME" --generate-notes
