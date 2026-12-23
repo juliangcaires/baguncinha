@@ -14,9 +14,9 @@ export function BarraTitulo({ aoAbrirSobre }: { aoAbrirSobre: () => void }) {
   const janela = getCurrentWindow()
   return (
     <div className="barra-titulo" data-tauri-drag-region>
-      <button className="marca" onClick={aoAbrirSobre} title="Sobre o Bancada">
+      <button className="marca" onClick={aoAbrirSobre} title="Sobre o Baguncinha">
         <Logo />
-        Bancada
+        Baguncinha
         <span className="versao">{__VERSAO__}</span>
       </button>
       <div className="arrastar" data-tauri-drag-region />

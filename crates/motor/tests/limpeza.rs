@@ -328,12 +328,12 @@ mod lixeira {
     }
 
     /// Precisa de uma pasta de rede, onde o Windows apagaria de vez. Para rodar:
-    /// `$env:BANCADA_PASTA_SEM_LIXEIRA = "\\servidor\pasta"; cargo test -- --ignored`
+    /// `$env:BAGUNCINHA_PASTA_SEM_LIXEIRA = "\\servidor\pasta"; cargo test -- --ignored`
     #[test]
     #[ignore]
     fn sem_lixeira_o_item_fica_onde_estava() {
-        let pasta = std::env::var("BANCADA_PASTA_SEM_LIXEIRA").unwrap();
-        let caminho = Path::new(&pasta).join("bancada-teste.txt");
+        let pasta = std::env::var("BAGUNCINHA_PASTA_SEM_LIXEIRA").unwrap();
+        let caminho = Path::new(&pasta).join("baguncinha-teste.txt");
         fs::write(&caminho, b"x").unwrap();
         let resultado = lixeira::mover(&caminho);
         let sobrou = caminho.exists();

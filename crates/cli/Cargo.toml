@@ -1,5 +1,5 @@
 [package]
-name = "bancada-cli"
+name = "baguncinha-cli"
 description = "Relatório do motor no terminal, para testar sem interface"
 version.workspace = true
 edition.workspace = true

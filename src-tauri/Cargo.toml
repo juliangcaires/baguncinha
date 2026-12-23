@@ -1,5 +1,5 @@
 [package]
-name = "bancada"
+name = "baguncinha"
 description = "Análise e limpeza de disco para Windows"
 version.workspace = true
 edition.workspace = true

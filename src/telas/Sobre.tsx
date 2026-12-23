@@ -12,11 +12,11 @@ const TEMAS: [Tema, string][] = [
 export function Sobre({ aoFechar }: { aoFechar: () => void }) {
   const [tema, setTema] = useState(lerTema)
   return (
-    <Modal titulo="Sobre o Bancada" largura={440} aoFechar={aoFechar}>
+    <Modal titulo="Sobre o Baguncinha" largura={440} aoFechar={aoFechar}>
       <div className="sobre-topo">
         <Logo tamanho={40} />
         <div>
-          <h1>Bancada</h1>
+          <h1>Baguncinha</h1>
           <p>Versão {__VERSAO__}, licença MIT</p>
         </div>
       </div>

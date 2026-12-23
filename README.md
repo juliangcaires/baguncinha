@@ -2,13 +2,13 @@
 
 <img src="design/icone.svg" width="88" alt="">
 
-# Bancada
+# Baguncinha
 
 **Descubra o que está enchendo o seu disco e limpe sem medo de errar.**
 
 Aplicativo gratuito para Windows, em português.
 
-### [⬇️ Baixar o Bancada](https://github.com/juliangcaires/bancada/releases/latest)
+### [⬇️ Baixar o Baguncinha](https://github.com/juliangcaires/baguncinha/releases/latest)
 
 Windows 10 ou 11, 64 bits. Testado no Windows 11.
 
@@ -27,12 +27,12 @@ Windows 10 ou 11, 64 bits. Testado no Windows 11.
 
 ## Como instalar
 
-1. Abra a [página de download](https://github.com/juliangcaires/bancada/releases/latest) e, em **Assets**, clique no arquivo que termina em `-setup.exe`.
+1. Abra a [página de download](https://github.com/juliangcaires/baguncinha/releases/latest) e, em **Assets**, clique no arquivo que termina em `-setup.exe`.
 2. Abra o arquivo baixado.
 3. O Windows deve mostrar a tela azul **"O Windows protegeu o computador"**. Clique em **Mais informações** e depois em **Executar assim mesmo**.
 4. Siga o instalador. Ele não pede senha de administrador.
 
-> **Por que aparece esse aviso?** O Windows desconfia de programas sem assinatura digital, que é paga, e o Bancada ainda não tem uma. Baixe sempre por esta página. O código está todo aqui para quem quiser conferir.
+> **Por que aparece esse aviso?** O Windows desconfia de programas sem assinatura digital, que é paga, e o Baguncinha ainda não tem uma. Baixe sempre por esta página. O código está todo aqui para quem quiser conferir.
 
 Para atualizar, baixe a versão nova e instale por cima. Para remover, use **Configurações > Aplicativos** no Windows.
 
@@ -62,13 +62,13 @@ Com o app aberto e antes de esvaziar a Lixeira, dá para desfazer a última limp
 Não. O app não tem conta nem coleta de dados, e a análise é toda feita no seu computador.
 
 **Por que ele recusou um item?**
-Provavelmente o item é maior que o limite da sua Lixeira. O Windows apagaria de vez, então o Bancada não deixa.
+Provavelmente o item é maior que o limite da sua Lixeira. O Windows apagaria de vez, então o Baguncinha não deixa.
 
 **Ele desinstala meus jogos?**
 Não. O botão abre a Steam ou a tela de aplicativos do Windows, e é você quem confirma por lá.
 
 **Achei um problema. E agora?**
-Conte em [Issues](https://github.com/juliangcaires/bancada/issues) o que você fez e o que apareceu. Se mandar um print, veja antes se ele não mostra algo pessoal.
+Conte em [Issues](https://github.com/juliangcaires/baguncinha/issues) o que você fez e o que apareceu. Se mandar um print, veja antes se ele não mostra algo pessoal.
 
 <details>
 <summary><strong>Atalhos e filtros de busca</strong></summary>
@@ -116,7 +116,7 @@ cargo test --workspace
 O motor também roda pelo terminal:
 
 ```powershell
-cargo run --release -p bancada-cli -- scan C:\Repos --top 20
+cargo run --release -p baguncinha-cli -- scan C:\Repos --top 20
 ```
 
 | Pasta | O que tem |
@@ -127,7 +127,7 @@ cargo run --release -p bancada-cli -- scan C:\Repos --top 20
 | `src` | Interface em React. As telas ficam em `src/telas` |
 | `design` | Mockups, cores, fontes e regras da interface |
 
-**Publicar uma versão:** mude o número em `package.json` e em `Cargo.toml`, faça o commit e envie uma tag igual, como `v0.2.1`. O GitHub gera o instalador e cria a página de download.
+**Publicar uma versão:** mude o número em `package.json` e em `Cargo.toml`, faça o commit e envie uma tag igual, como `v0.3.0`. O GitHub gera o instalador e cria a página de download.
 
 ## Licença
 

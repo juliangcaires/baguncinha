@@ -1,8 +1,8 @@
-# Bancada: pacote de design
+# Baguncinha: pacote de design
 
 App desktop Windows de análise e limpeza de disco. Implementação prevista: Tauri 2 + React + TypeScript.
 
-Abra `index.html` para ver todas as telas. Tudo funciona sem internet. Os HTML são mockups: os links entre telas funcionam, mas filtros, busca e caixas são só visuais. "Bancada" é nome provisório e os dados do disco são fictícios.
+Abra `index.html` para ver todas as telas. Tudo funciona sem internet. Os HTML são mockups: os links entre telas funcionam, mas filtros, busca e caixas são só visuais. "Baguncinha" é nome provisório e os dados do disco são fictícios.
 
 ## Telas
 

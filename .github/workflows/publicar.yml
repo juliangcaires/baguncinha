@@ -1,4 +1,4 @@
-# Ao receber uma tag como v0.2.1, gera o instalador e cria a página de download.
+# Ao receber uma tag como v0.3.0, gera o instalador e cria a página de download.
 name: Publicar
 on:
   push:
@@ -28,4 +28,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $instalador = Get-Item "target/release/bundle/nsis/*-setup.exe"
-          gh release create $env:GITHUB_REF_NAME $instalador.FullName --title "Bancada $env:GITHUB_REF_NAME" --generate-notes
+          gh release create $env:GITHUB_REF_NAME $instalador.FullName --title "Baguncinha $env:GITHUB_REF_NAME" --generate-notes

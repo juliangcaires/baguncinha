@@ -1,6 +1,6 @@
 [package]
 name = "motor"
-description = "Motor de scan e análise de disco do Bancada (não conhece Tauri nem interface)"
+description = "Motor de scan e análise de disco do Baguncinha (não conhece Tauri nem interface)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

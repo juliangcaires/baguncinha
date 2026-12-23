@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Bancada",
+  "productName": "Baguncinha",
   "version": "../package.json",
-  "identifier": "br.com.juliancaires.bancada",
+  "identifier": "br.com.juliancaires.baguncinha",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:5174",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Bancada",
+        "title": "Baguncinha",
         "width": 1280,
         "height": 800,
         "minWidth": 900,

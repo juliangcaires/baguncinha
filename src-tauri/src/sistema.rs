@@ -20,7 +20,7 @@ use crate::limpar::caminho_do_item;
 /// Diz ao novo app para esperar este fechar, porque só um pode ficar aberto.
 pub const AGUARDAR: &str = "--aguardar";
 
-/// Pasta recebida ao abrir o app, como em `bancada.exe C:\Repos`.
+/// Pasta recebida ao abrir o app, como em `baguncinha.exe C:\Repos`.
 #[tauri::command(async)]
 pub fn pasta_inicial() -> Option<String> {
     std::env::args().skip(1).find(|arg| arg != AGUARDAR)

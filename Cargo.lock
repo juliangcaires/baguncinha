@@ -211,8 +211,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
-name = "bancada"
-version = "0.2.1"
+name = "baguncinha"
+version = "0.3.0"
 dependencies = [
  "motor",
  "serde",
@@ -224,8 +224,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "bancada-cli"
-version = "0.2.1"
+name = "baguncinha-cli"
+version = "0.3.0"
 dependencies = [
  "motor",
  "serde_json",
@@ -1934,7 +1934,7 @@ dependencies = [
 
 [[package]]
 name = "motor"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "blake3",
  "rayon",

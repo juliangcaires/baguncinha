@@ -1,4 +1,4 @@
-//! Motor do Bancada. Não conhece Tauri nem interface: recebe um caminho e devolve dados.
+//! Motor do Baguncinha. Não conhece Tauri nem interface: recebe um caminho e devolve dados.
 //!
 //! - `scan`: percorre o disco em paralelo e preenche a `arvore`
 //! - `lista` e `busca`: linhas do Explorador, com ordenação e filtros

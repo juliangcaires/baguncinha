@@ -1,4 +1,4 @@
-//! Uso: bancada-cli scan <pasta> [--top 20] [--json]
+//! Uso: baguncinha-cli scan <pasta> [--top 20] [--json]
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -15,7 +15,7 @@ struct Opcoes {
 
 fn main() -> ExitCode {
     let Some(opcoes) = ler_opcoes() else {
-        eprintln!("Uso: bancada-cli scan <pasta> [--top 20] [--json]");
+        eprintln!("Uso: baguncinha-cli scan <pasta> [--top 20] [--json]");
         return ExitCode::from(2);
     };
     let scan = match Scan::novo(&opcoes.pasta) {

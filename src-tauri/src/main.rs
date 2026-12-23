@@ -64,5 +64,5 @@ fn main() {
             sistema::reabrir_como_administrador,
         ])
         .run(tauri::generate_context!())
-        .expect("não foi possível abrir o Bancada");
+        .expect("não foi possível abrir o Baguncinha");
 }
