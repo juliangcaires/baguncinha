@@ -22,4 +22,13 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
-      - run: npm run tauri build
+      # O Tauri baixa o NSIS nesta etapa e às vezes o servidor falha. Repetir não recompila o app.
+      - name: Montar o instalador
+        run: |
+          foreach ($tentativa in 1..5) {
+            npm run tauri build
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            Write-Host "Tentativa $tentativa falhou"
+            Start-Sleep -Seconds 30
+          }
+          exit 1
