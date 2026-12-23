@@ -37,6 +37,12 @@ fn escanear(pasta: &Path) -> Scan {
 }
 
 fn achar(arvore: &Arvore, caminho: &Path) -> Id {
+    // A pasta temporária pode vir com o nome curto do Windows (`RUNNER~1`), e o scan usa o
+    // completo. Só o pai é resolvido, para uma junction não virar o destino dela.
+    let pai = caminho.parent().unwrap().canonicalize().unwrap();
+    let caminho = pai.join(caminho.file_name().unwrap());
+    let caminho = caminho.to_string_lossy().replace(r"\\?\", "");
+    let caminho = Path::new(&caminho);
     arvore
         .ids()
         .find(|&id| arvore.caminho(id) == caminho)
